@@ -1,5 +1,0 @@
-import{S as r}from"./index-CJ1j9LQR.js";import{h as o}from"./helperFunctions-CYLM6bl1.js";import{i as t,h as a}from"./hdrFilteringFunctions-1re-VfUi.js";import{p as c}from"./pbrBRDFFunctions-DkX2Xb6j.js";const i="hdrFilteringPixelShader",n=`#include<helperFunctions>
-#include<importanceSampling>
-#include<pbrBRDFFunctions>
-#include<hdrFilteringFunctions>
-uniform float alphaG;uniform samplerCube inputTexture;uniform vec2 vFilteringInfo;uniform float hdrScale;varying vec3 direction;void main() {vec3 color=radiance(alphaG,inputTexture,direction,vFilteringInfo);gl_FragColor=vec4(color*hdrScale,1.0);}`;r.ShadersStore[i]||(r.ShadersStore[i]=n);const l=[o,t,c,a];for(const e of l)r.IncludesShadersStore[e.name]||(r.IncludesShadersStore[e.name]=e.shader);const m={name:i,shader:n};export{m as hdrFilteringPixelShader};

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A GUI menu, live scene counters and generated sound.">
+  <title>Element 4: Menu, HUD and Audio | Babylon.js Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-bs-theme="dark">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top border-bottom border-warning-subtle" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">Babylon.js Portfolio</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Elements</a>
+              <ul class="dropdown-menu dropdown-menu-dark">
+                <li><a class="dropdown-item" href="element1.html">Element 1: Shapes, Light and Motion</a></li>
+                <li><a class="dropdown-item" href="element2.html">Element 2: Village Environment</a></li>
+                <li><a class="dropdown-item" href="element3.html">Element 3: Moving Player with Physics</a></li>
+                <li><a class="dropdown-item active" href="element4.html">Element 4: Menu, HUD and Audio</a></li>
+                <li><a class="dropdown-item" href="element5.html">Element 5: Two Scenes: Day and Night</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="documentation.html">Documentation</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="content">
+
+    <section class="page-header">
+      <div class="container">
+        <p class="eyebrow">Element 4</p>
+        <h1 class="fw-bold">Menu, HUD and Audio</h1>
+        <p class="lead">A GUI menu, live scene counters and generated sound.</p>
+      </div>
+    </section>
+
+    <section class="container section-block">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="scene-frame ratio ratio-16x9">
+            <iframe id="sceneFrame" src="elements/element4/index.html" title="Element 4 scene" allow="fullscreen; autoplay" loading="lazy"></iframe>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <a class="btn btn-warning" href="elements/element4/index.html" target="_blank" rel="noopener">Open in a new tab</a>
+            <button id="fullscreenButton" class="btn btn-outline-light" type="button">Full screen</button>
+          </div>
+          <p class="text-body-secondary mt-3 mb-0"><strong>Controls:</strong> Click Play to start. Use the Sound button to turn audio on. W A S D to move, Space to jump.</p>
+        </div>
+        <div class="col-lg-4">
+          <div class="card info-card mb-4">
+            <div class="card-body">
+              <h2 class="h5">The brief</h2>
+              <p class="mb-0 fst-italic">&ldquo;Demonstration of a graphic user interface featuring a menu system and transitions from menu to an interactive scene. At least one GUI element should change in response to scene events. Audio should be initially off and turned on by a GUI element providing ambient background and sound effects in response to scene events.&rdquo;</p>
+            </div>
+          </div>
+          <div class="card info-card">
+            <div class="card-body">
+              <h2 class="h5">Assets and credits</h2>
+              <p class="mb-0">No audio files: all sounds are generated in code with the Web Audio API.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section-block">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h2 class="section-title">What it demonstrates</h2>
+          <ul class="check-list">
+            <li>Menu system: a title screen with Play, Sound and instruction controls.</li>
+            <li>Transition: the menu fades out into the interactive scene and can be reopened.</li>
+            <li>GUI responding to events: counters for box hits and box touches update live.</li>
+            <li>Audio: off at the start and turned on by a GUI button.</li>
+            <li>Sound: an ambient background plus effects for clicks, jumps, touches and hits.</li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <h2 class="section-title">How it works</h2>
+          <ul class="check-list">
+            <li>Babylon.js GUI controls build the menu and the heads-up display.</li>
+            <li>Physics collision callbacks and a distance check raise the scene events.</li>
+            <li>The Web Audio API generates the ambient sound and effects in code.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between mt-5">
+        <span><a class="btn btn-outline-light" href="element3.html">&larr; Element 3</a></span>
+        <span><a class="btn btn-outline-light" href="element5.html">Element 5 &rarr;</a></span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>&copy; 2026 YOUR NAME. JavaScript Games: Programming Fundamentals.</span>
+      <span>Built with Babylon.js, TypeScript and Bootstrap 5.</span>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="btn btn-warning back-to-top" type="button" aria-label="Back to top">&uarr; Top</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Documentation of the Element 5 scenes, GUI and scene switching.">
+  <title>Documentation | Babylon.js Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-bs-theme="dark">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top border-bottom border-warning-subtle" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">Babylon.js Portfolio</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Elements</a>
+              <ul class="dropdown-menu dropdown-menu-dark">
+                <li><a class="dropdown-item" href="element1.html">Element 1: Shapes, Light and Motion</a></li>
+                <li><a class="dropdown-item" href="element2.html">Element 2: Village Environment</a></li>
+                <li><a class="dropdown-item" href="element3.html">Element 3: Moving Player with Physics</a></li>
+                <li><a class="dropdown-item" href="element4.html">Element 4: Menu, HUD and Audio</a></li>
+                <li><a class="dropdown-item" href="element5.html">Element 5: Two Scenes: Day and Night</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link active" href="documentation.html">Documentation</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="content">
+
+    <section class="page-header">
+      <div class="container">
+        <p class="eyebrow">Documentation</p>
+        <h1 class="fw-bold">Element 5: Two Scenes, Day and Night</h1>
+        <p class="lead">How the two scenes, the GUI and the scene switching are built, with code extracts and explanations.</p>
+      </div>
+    </section>
+
+    <div class="container section-block">
+      <div class="row g-4">
+        <aside class="col-lg-3">
+          <div class="list-group docs-toc sticky-lg-top" id="docsToc">
+          <a class="list-group-item list-group-item-action" href="#overview">1. Overview</a>
+          <a class="list-group-item list-group-item-action" href="#design">2. Design concept</a>
+          <a class="list-group-item list-group-item-action" href="#structure">3. Code structure</a>
+          <a class="list-group-item list-group-item-action" href="#meadow">4. Scene 1: Sunny Meadow</a>
+          <a class="list-group-item list-group-item-action" href="#lake">5. Scene 2: Moonlit Lake</a>
+          <a class="list-group-item list-group-item-action" href="#switching">6. Scene switching and GUI</a>
+          <a class="list-group-item list-group-item-action" href="#assets">7. Assets and sources</a>
+          <a class="list-group-item list-group-item-action" href="#problems">8. Testing and problems solved</a>
+          <a class="list-group-item list-group-item-action" href="#references">9. References</a>
+          </div>
+        </aside>
+
+        <article class="col-lg-9 docs-content" data-bs-spy="scroll" data-bs-target="#docsToc" data-bs-offset="100" tabindex="0">
+
+          <section id="overview">
+            <h2>1. Overview</h2>
+            <p>Element 5 demonstrates two scenes that the user can switch between, either with GUI buttons or through an event inside the scene. The brief asks for two original scenes, so I designed a pair that share a camera style and a switching system but look and feel completely different: <strong>Sunny Meadow</strong> by day and <strong>Moonlit Lake</strong> by night.</p>
+            <p>Both scenes are built in a single TypeScript file as a script attached to the scene in the Babylon.js Editor. Each scene is a separate Babylon.js <code>Scene</code> object. They are kept in an array and one render loop draws whichever one is selected.</p>
+            <p><a href="element5.html">Open the running scenes on the Element 5 page.</a></p>
+          </section>
+
+          <section id="design">
+            <h2>2. Design concept</h2>
+            <p>I used the design principles from the module to plan the pair of scenes:</p>
+            <ul>
+              <li><strong>Unity:</strong> both scenes use the same orbit camera, the same GUI layout and the same ring-shaped portal, so they clearly belong together.</li>
+              <li><strong>Contrast and variety:</strong> warm daylight and bright greens against a dark blue night with glowing orange lanterns.</li>
+              <li><strong>Rhythm and repetition:</strong> trees and stars are repeated with random variation using instances, and the lanterns repeat in a regular ring.</li>
+              <li><strong>Emphasis:</strong> the glowing portal is the focal point of each scene and invites the user to interact.</li>
+            </ul>
+          </section>
+
+          <section id="structure">
+            <h2>3. Code structure</h2>
+            <p>All of the code is in <code>scenes.ts</code>, split into small functions so each one has a single job.</p>
+            <ul>
+              <li><code>createMeadowScene</code> and <code>createLakeScene</code> each build one complete scene and return a <code>World</code> object holding the scene and its camera.</li>
+              <li><code>createColorMaterial</code>, <code>createPortal</code>, <code>createSwitcherGui</code> and <code>addSceneShortcuts</code> are shared helpers used by both scenes.</li>
+              <li><code>setSceneIndex</code> is the single place where the active scene is changed.</li>
+              <li><code>onStart</code> creates both worlds, selects the first and starts the render loop.</li>
+            </ul>
+            <p>Using a shared <code>World</code> interface and shared helpers means a third scene could be added by writing one new build function and adding its title to the list.</p>
+          </section>
+
+          <section id="meadow">
+            <h2>4. Scene 1: Sunny Meadow</h2>
+            <p>The meadow uses a light blue sky and fog, a green ground, a hemispheric light for general brightness and a directional light for the sun. The sun is an emissive sphere that moves along an arc, and the directional light always points from the sun towards the middle of the meadow, so the lighting changes as the sun moves.</p>
+
+            <h3>Trees: mesh merging and instances</h3>
+            <p>A tree is a trunk cylinder and a cone of leaves with different materials. <code>Mesh.MergeMeshes</code> combines them into one mesh. The last argument, <code>true</code>, allows the merged mesh to keep both materials. The merged tree is then used as a prototype, and <code>createInstance</code> makes 36 copies with random position, size and rotation. Instances share the geometry, which keeps the scene fast.</p>
+            <pre class="code-block"><code class="language-typescript">// Merge the trunk and leaves into one mesh, keeping both materials
+const tree = Mesh.MergeMeshes([trunk, leaves], true, false, undefined, false, true);
+
+// One merged tree, then instances of it scattered around the meadow
+const treePrototype = createTreePrototype(scene);
+treePrototype.position.set(9, 0, 6);
+for (let index = 0; index &lt; 36; index++) {
+    const tree = treePrototype.createInstance(&quot;tree&quot; + index);
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 12 + Math.random() * 22;
+    const size = 0.7 + Math.random() * 0.7;
+    tree.position.set(Math.cos(angle) * distance, 0, Math.sin(angle) * distance);
+    tree.scaling.set(size, size, size);
+    tree.rotation.y = Math.random() * Math.PI * 2;
+}</code></pre>
+
+            <h3>Motion: sun and clouds</h3>
+            <p>Every frame, <code>onBeforeRenderObservable</code> moves the sun using a cosine and sine of an angle that grows with elapsed time. The delta time from the engine keeps the speed the same on fast and slow machines. Clouds drift along the x axis and wrap around when they leave the scene.</p>
+            <pre class="code-block"><code class="language-typescript">let elapsedSeconds = 0;
+scene.onBeforeRenderObservable.add(() =&gt; {
+    const deltaSeconds = scene.getEngine().getDeltaTime() / 1000;
+    elapsedSeconds += deltaSeconds;
+
+    // The sun drifts across the sky and the light direction follows it
+    const angle = elapsedSeconds * 0.15;
+    sun.position.set(Math.cos(angle) * 45, 22 + Math.sin(angle) * 6, 40);
+    sunLight.direction = sun.position.negate().normalize();
+
+    clouds.forEach((cloud) =&gt; {
+        cloud.position.x += 0.4 * deltaSeconds;
+        if (cloud.position.x &gt; 60) {
+            cloud.position.x = -60;
+        }
+    });
+});</code></pre>
+          </section>
+
+          <section id="lake">
+            <h2>5. Scene 2: Moonlit Lake</h2>
+            <p>The lake scene has a very dark blue background, low blue lighting and a directional moon light. The lake is a disc with a high specular value so the lantern lights reflect on its surface. A <code>GlowLayer</code> makes bright emissive materials, such as the moon, stars and lanterns, glow.</p>
+
+            <h3>Lanterns with their own lights</h3>
+            <p>Six lanterns are placed in a ring around the lake. Each has a point light that is parented to the lantern mesh, so when the lantern bobs up and down the light moves with it. The ground and lake materials allow eight simultaneous lights, because the default of four would ignore some of the lanterns.</p>
+            <pre class="code-block"><code class="language-typescript">const lantern = MeshBuilder.CreateSphere(&quot;lantern&quot; + index, { diameter: 0.9, segments: 12 }, scene);
+lantern.position.set(posX, 3.3, posZ);
+lantern.material = lanternMaterial;
+
+const lanternLight = new PointLight(&quot;lanternLight&quot; + index, Vector3.Zero(), scene);
+lanternLight.parent = lantern;
+lanternLight.diffuse = new Color3(1, 0.7, 0.3);
+lanternLight.intensity = 0.8;
+lanternLight.range = 14;
+
+// Later, every frame, each lantern bobs and its light moves with it
+lantern.position.y = 3.3 + Math.sin(elapsedSeconds * 1.5 + index) * 0.15;</code></pre>
+
+            <h3>Stars and glow</h3>
+            <p>The star sky uses one small sphere and 180 instances of it placed at random points on a dome. They are all parented to a <code>TransformNode</code>, so rotating that single node slowly turns the whole sky.</p>
+            <pre class="code-block"><code class="language-typescript">const glow = new GlowLayer(&quot;lakeGlow&quot;, scene);
+glow.intensity = 0.7;
+
+const starRoot = new TransformNode(&quot;starRoot&quot;, scene);
+for (let index = 0; index &lt; 180; index++) {
+    const star = starPrototype.createInstance(&quot;star&quot; + index);
+    const azimuth = Math.random() * Math.PI * 2;
+    const elevation = 0.15 + Math.random() * 1.2;
+    star.position.set(
+        Math.cos(azimuth) * Math.cos(elevation) * 90,
+        Math.sin(elevation) * 90,
+        Math.sin(azimuth) * Math.cos(elevation) * 90
+    );
+    star.parent = starRoot;
+}</code></pre>
+          </section>
+
+          <section id="switching">
+            <h2>6. Scene switching and GUI</h2>
+            <h3>The scene array and setSceneIndex</h3>
+            <p>The scenes are stored in the <code>worlds</code> array. <code>setSceneIndex</code> records the active index and, for every world, attaches or detaches the scene and camera controls. Detaching the hidden scene stops it reacting to clicks and key presses meant for the visible one.</p>
+            <pre class="code-block"><code class="language-typescript">const worlds: World[] = [];
+let activeIndex = 0;
+
+function setSceneIndex(index: number): void {
+    if (!worlds[index]) {
+        return;
+    }
+    activeIndex = index;
+
+    // Only the visible scene should receive mouse and keyboard input
+    worlds.forEach((world, worldIndex) =&gt; {
+        if (worldIndex === index) {
+            world.scene.attachControl();
+            world.camera.attachControl(true);
+        } else {
+            world.scene.detachControl();
+            world.camera.detachControl();
+        }
+    });
+    console.log(&quot;showing scene&quot;, index, SCENE_TITLES[index]);
+}</code></pre>
+
+            <h3>One render loop</h3>
+            <p>The editor starts its own render loop, so <code>stopRenderLoop</code> removes it and a new loop renders only the active scene from the array.</p>
+            <pre class="code-block"><code class="language-typescript">worlds.push(createMeadowScene(engine));
+worlds.push(createLakeScene(engine));
+setSceneIndex(0);
+
+engine.stopRenderLoop();
+engine.runRenderLoop(() =&gt; {
+    worlds[activeIndex]?.scene.render();
+});</code></pre>
+
+            <h3>Switching with GUI buttons</h3>
+            <p>Each scene has its own full-screen GUI made with <code>AdvancedDynamicTexture</code>. A button is created for every scene title, the button for the current scene is coloured green, and releasing the pointer on a button calls <code>setSceneIndex</code>. Number keys 1 and 2 do the same through the keyboard observable.</p>
+            <pre class="code-block"><code class="language-typescript">SCENE_TITLES.forEach((sceneTitle, index) =&gt; {
+    const button = Button.CreateSimpleButton(&quot;sceneButton&quot; + index, index + 1 + &quot;: &quot; + sceneTitle);
+    button.background = index === currentIndex ? &quot;#2e7d32&quot; : &quot;#37474f&quot;;
+    button.onPointerUpObservable.add(() =&gt; setSceneIndex(index));
+    texture.addControl(button);
+});</code></pre>
+
+            <h3>Switching with a scene event</h3>
+            <p>The portal is a torus with an emissive material. A pointer observable listens for <code>POINTERPICK</code> events and checks whether the picked mesh is the portal. If it is, <code>setSceneIndex</code> is called with the other scene's index. This is the event-based switch the brief asks for.</p>
+            <pre class="code-block"><code class="language-typescript">function createPortal(scene: Scene, color: Color3, position: Vector3, targetIndex: number): Mesh {
+    const portal = MeshBuilder.CreateTorus(
+        &quot;portal&quot;,
+        { diameter: 4, thickness: 0.5, tessellation: 48 },
+        scene
+    );
+    portal.position = position;
+    portal.rotation.x = Math.PI / 2;
+    portal.material = createColorMaterial(scene, &quot;portalMaterial&quot;, color.scale(0.3), color);
+
+    scene.onPointerObservable.add((pointerInfo) =&gt; {
+        if (
+            pointerInfo.type === PointerEventTypes.POINTERPICK &amp;&amp;
+            pointerInfo.pickInfo?.pickedMesh === portal
+        ) {
+            setSceneIndex(targetIndex);
+        }
+    });
+    return portal;
+}</code></pre>
+          </section>
+
+          <section id="assets">
+            <h2>7. Assets and sources</h2>
+            <p>Element 5 uses no external models, textures or audio. Every object is built from Babylon.js primitives (spheres, cylinders, discs and tori) with colours set in code. The libraries used are Babylon.js , loaded through the Babylon.js Editor project, and Bootstrap 5 for this website.</p>
+          </section>
+
+          <section id="problems">
+            <h2>8. Testing and problems solved</h2>
+            <ul>
+              <li><strong>Hidden scenes reacting to clicks:</strong> a click on the visible portal could also hit the hidden scene's meshes. Detaching control from the inactive scene in <code>setSceneIndex</code> fixed this.</li>
+              <li><strong>Missing lantern lights:</strong> materials only use four lights by default, so <code>maxSimultaneousLights</code> was raised to eight.</li>
+              <li><strong>Fog hiding the sky objects:</strong> fog was turned off on the sun, moon and star materials so they stay visible at a distance.</li>
+            </ul>
+          </section>
+
+      
+
+          <section id="references">
+            <h2>9. References</h2>
+            <ul>
+              <li>Babylon.js documentation: <a href="https://doc.babylonjs.com/" target="_blank" rel="noopener">doc.babylonjs.com</a></li>
+              <li>Babylon.js GUI: <a href="https://doc.babylonjs.com/features/featuresDeepDive/gui/gui" target="_blank" rel="noopener">GUI documentation</a></li>
+              <li>Babylon.js mesh merging and instances: <a href="https://doc.babylonjs.com/features/featuresDeepDive/mesh/copies/instances" target="_blank" rel="noopener">Instances</a></li>
+              <li>Bootstrap 5: <a href="https://getbootstrap.com/" target="_blank" rel="noopener">getbootstrap.com</a></li>
+              <li>Module lecture notes: JavaScript Games: Programming Fundamentals, weeks 6 to 10.</li>
+            </ul>
+          </section>
+
+        </article>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+     
+      <span>Built with Babylon.js, TypeScript and Bootstrap 5.</span>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="btn btn-warning back-to-top" type="button" aria-label="Back to top">&uarr; Top</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,30107,i=>{"use strict";var r=i.i(47662);let o="lightProxyPixelShader",t=`flat varying vec2 vLimits;flat varying highp uint vMask;void main(void) {if (gl_FragCoord.y<vLimits.x || gl_FragCoord.y>vLimits.y) {discard;}
+gl_FragColor=vec4(vMask,0,0,1);}
+`;r.f.ShadersStore[o]||(r.f.ShadersStore[o]=t),i.s(["lightProxyPixelShader",0,{name:o,shader:t}])}]);

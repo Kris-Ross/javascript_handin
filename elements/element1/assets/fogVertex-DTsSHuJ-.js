@@ -1,0 +1,4 @@
+import{S as o}from"./index-CJ1j9LQR.js";const e="fogVertex",r=`#ifdef FOG
+vFogDistance=(view*worldPos).xyz;
+#endif
+`;o.IncludesShadersStore[e]||(o.IncludesShadersStore[e]=r);const t={name:e,shader:r};export{t as f};

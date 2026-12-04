@@ -44,6 +44,14 @@
         <p class="eyebrow">Element 2</p>
         <h1 class="fw-bold">Village Environment</h1>
         <p class="lead">A height map terrain village with merged and cloned houses.</p>
+        <div class="d-flex flex-wrap gap-2" aria-label="Technologies used">
+          <span class="badge text-bg-warning">Babylon.js</span>
+          <span class="badge text-bg-secondary">TypeScript</span>
+          <span class="badge text-bg-secondary">Height map terrain</span>
+          <span class="badge text-bg-secondary">Mesh merging</span>
+          <span class="badge text-bg-secondary">Instances</span>
+          <span class="badge text-bg-secondary">ArcRotate camera</span>
+        </div>
       </div>
     </section>
 
@@ -57,9 +65,19 @@
             <a class="btn btn-warning" href="elements/element2/index.html" target="_blank" rel="noopener">Open in a new tab</a>
             <button id="fullscreenButton" class="btn btn-outline-light" type="button">Full screen</button>
           </div>
-          <p class="text-body-secondary mt-3 mb-0"><strong>Controls:</strong> Drag to orbit, scroll to zoom. The camera cannot go below the ground or too far away.</p>
+          <p class="text-body-secondary small mt-3 mb-0">The scene can take a few seconds to load because the height map is downloaded first. If the view stays black, open it in a new tab.</p>
         </div>
         <div class="col-lg-4">
+          <div class="card info-card mb-4">
+            <div class="card-body">
+              <h2 class="h5">Controls</h2>
+              <ul class="list-unstyled mb-0">
+                <li class="mb-2"><kbd>Drag</kbd> orbit around the village</li>
+                <li class="mb-2"><kbd>Scroll</kbd> zoom in and out</li>
+                <li class="mb-0">The camera cannot go below the ground or too far away.</li>
+              </ul>
+            </div>
+          </div>
           <div class="card info-card mb-4">
             <div class="card-body">
               <h2 class="h5">The brief</h2>
@@ -98,6 +116,60 @@
           </ul>
         </div>
       </div>
+    </section>
+
+    <section class="container section-block">
+      <h2 class="section-title">Key code</h2>
+      <p class="text-body-secondary">Short extracts from the scene script, simplified to show the idea.</p>
+      <div class="accordion" id="codeAccordion">
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#codeTerrain" aria-expanded="true" aria-controls="codeTerrain">Terrain from a height map</button>
+          </h3>
+          <div id="codeTerrain" class="accordion-collapse collapse show" data-bs-parent="#codeAccordion">
+            <div class="accordion-body">
+<pre class="mb-0"><code>const terrain = MeshBuilder.CreateGroundFromHeightMap(
+    "terrain",
+    "https://assets.babylonjs.com/environments/villageheightmap.png",
+    { width: 150, height: 150, subdivisions: 20, minHeight: 0, maxHeight: 10 },
+    scene
+);</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#codeMerge" aria-expanded="false" aria-controls="codeMerge">Merging a house, then cloning it</button>
+          </h3>
+          <div id="codeMerge" class="accordion-collapse collapse" data-bs-parent="#codeAccordion">
+            <div class="accordion-body">
+<pre class="mb-0"><code>// one box + one roof become a single mesh
+const house = Mesh.MergeMeshes([box, roof], true, false, undefined, false, true);
+
+// the rest of the village is cheap instances of that mesh
+const houseInstance = house.createInstance("house" + index);
+houseInstance.position = new Vector3(positionX, 0, positionZ);</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#codeCamera" aria-expanded="false" aria-controls="codeCamera">Constrained camera</button>
+          </h3>
+          <div id="codeCamera" class="accordion-collapse collapse" data-bs-parent="#codeAccordion">
+            <div class="accordion-body">
+<pre class="mb-0"><code>camera.lowerRadiusLimit = 9;              // closest zoom
+camera.upperRadiusLimit = 25;             // furthest zoom
+camera.upperBetaLimit = Math.PI / 2.02;   // stops the camera dipping below the ground</code></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
       <div class="d-flex justify-content-between mt-5">
         <span><a class="btn btn-outline-light" href="element1.html">&larr; Element 1</a></span>
         <span><a class="btn btn-outline-light" href="element3.html">Element 3 &rarr;</a></span>
